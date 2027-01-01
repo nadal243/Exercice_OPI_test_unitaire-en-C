@@ -170,5 +170,18 @@ int est_suite_arithmetique(int *valeurs, int taille)
 
 int est_suite_arithmetique_raison(int *valeurs, int taille, int *raison)
 {
+    // Vérification du pointeur de sortie
+    if (raison == NULL) {
+        return 1;
+    }
+
+    // Réutilisation de est_suite_arithmetique pour valider la suite
+    if (est_suite_arithmetique(valeurs, taille) != 0) {
+        return 1;
+    }
+
+    // La suite est valide : on écrit la raison
+    *raison = valeurs[1] - valeurs[0];
+
     return 0;
 }
