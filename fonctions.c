@@ -114,8 +114,32 @@ int est_premier(int n)
     return 1;
 }
 
+// Exercice 4
 int premier_le_plus_proche(int n)
 {
+    int d = 1;
+
+    // Pour n <= 2, le nombre premier le plus proche est 2
+    if (n <= 2) {
+        return 2;
+    }
+
+    // Si n est déjà premier
+    if (est_premier(n)) {
+        return n;
+    }
+
+    // Recherche symétrique par distance croissante
+    while (1) {
+        if (est_premier(n - d)) {
+            return n - d;
+        }
+        if (est_premier(n + d)) {
+            return n + d;
+        }
+        d++;
+    }
+
     return 0;
 }
 
