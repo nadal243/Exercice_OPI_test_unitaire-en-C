@@ -1,7 +1,57 @@
 #include "fonctions.h"
+#include <stdio.h>
 
 int trois_plus_grandes(int *valeurs, int taille, int *plus_grandes)
 {
+    int i;
+    int a, b, c;
+
+    // Vérification des cas d'erreur 
+    if (valeurs == NULL || plus_grandes == NULL || taille < 3) {
+        return 1;
+    }
+
+    // Initialisation avec les 3 premières valeurs triées
+    a = valeurs[0];
+    b = valeurs[1];
+    c = valeurs[2];
+
+    if (a < b) { 
+        int tmp = a; 
+        a = b; 
+        b = tmp; 
+    }
+    if (b < c) { 
+        int tmp = b; 
+        b = c; 
+        c = tmp; 
+    }
+    if (a < b) { 
+        int tmp = a; 
+        a = b; 
+        b = tmp; 
+    }
+
+    // Parcours du reste du tableau (de l'indice 3 à taille - 1)
+    for (i = 3; i < taille; i++) {
+        int v = valeurs[i];
+        if (v >= a) {
+            c = b;
+            b = a;
+            a = v;
+        } else if (v >= b) {
+            c = b;
+            b = v;
+        } else if (v >= c) {
+            c = v;
+        }
+    }
+
+    // Écriture du résultat dans le tableau de sortie 
+    plus_grandes[0] = a;
+    plus_grandes[1] = b;
+    plus_grandes[2] = c;
+
     return 0;
 }
 
