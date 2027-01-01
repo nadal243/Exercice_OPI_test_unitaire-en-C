@@ -55,9 +55,41 @@ int trois_plus_grandes(int *valeurs, int taille, int *plus_grandes)
     return 0;
 }
 
+
 int n_plus_grande_valeur(int *valeurs, int taille,
                          int nombre, int *plus_grandes)
 {
+    int i, j;
+    int nb_places = 0;
+
+    // Vérification des cas d'erreur 
+    if (valeurs == NULL || plus_grandes == NULL ||
+        taille <= 0 || nombre <= 0 || nombre > taille) {
+        return 1;
+    }
+
+    // Parcours de toutes les valeurs 
+    for (i = 0; i < taille; i++) {
+        int v = valeurs[i];
+
+        if (nb_places < nombre) {
+            j = nb_places;
+            while (j > 0 && plus_grandes[j - 1] < v) {
+                plus_grandes[j] = plus_grandes[j - 1];
+                j--;
+            }
+            plus_grandes[j] = v;
+            nb_places++;
+        } else if (v > plus_grandes[nombre - 1]) {
+            j = nombre - 1;
+            while (j > 0 && plus_grandes[j - 1] < v) {
+                plus_grandes[j] = plus_grandes[j - 1];
+                j--;
+            }
+            plus_grandes[j] = v;
+        }
+    }
+
     return 0;
 }
 
