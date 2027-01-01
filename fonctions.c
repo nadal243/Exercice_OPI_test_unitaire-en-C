@@ -143,8 +143,28 @@ int premier_le_plus_proche(int n)
     return 0;
 }
 
+// Exercice 5
+
 int est_suite_arithmetique(int *valeurs, int taille)
 {
+    int i;
+    int raison;
+
+    // Cas d'erreur : pointeur NULL ou moins de 2 éléments
+    if (valeurs == NULL || taille < 2) {
+        return 1;
+    }
+
+    // Calcul de la raison à partir des deux premiers termes
+    raison = valeurs[1] - valeurs[0];
+
+    // Vérification de la différence pour tous les termes suivants
+    for (i = 2; i < taille; i++) {
+        if (valeurs[i] - valeurs[i - 1] != raison) {
+            return 1;
+        }
+    }
+
     return 0;
 }
 
