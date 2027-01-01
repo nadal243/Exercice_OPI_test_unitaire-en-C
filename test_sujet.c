@@ -313,6 +313,69 @@ static void test_est_suite_arithmetique_erreurs(void)
     CU_ASSERT_EQUAL(r_un, 1);
 }
 
+//--------------------------
+// Exercice 6
+//--------------------------
+
+static void test_est_suite_arithmetique_raison_general(void)
+{
+    /* arrange : preparer les entrees */
+    int arith[] = {2, 5, 8, 11, 14};
+    int non_arith[] = {2, 5, 9, 11, 14};
+    int raison = 0;
+
+    /* act : appeler la fonction */
+    int r_oui = est_suite_arithmetique_raison(arith, 5, &raison);
+    int r_non = est_suite_arithmetique_raison(non_arith, 5, &raison);
+
+    /* assert : l'oracle (0 = oui avec raison = 3, 1 = non) */
+    CU_ASSERT_EQUAL(r_oui, 0);
+    CU_ASSERT_EQUAL(raison, 3);
+    CU_ASSERT_EQUAL(r_non, 1);
+}
+
+static void test_est_suite_arithmetique_raison_limites(void)
+{
+    /* arrange : taille 2, raison nulle, raison negative */
+    int deux[] = {10, 15};
+    int constante[] = {4, 4, 4, 4};
+    int decroissante[] = {10, 7, 4, 1, -2};
+    int r1 = -1, r2 = -1, r3 = 0;
+
+    /* act : appeler la fonction */
+    int ret1 = est_suite_arithmetique_raison(deux, 2, &r1);
+    int ret2 = est_suite_arithmetique_raison(constante, 4, &r2);
+    int ret3 = est_suite_arithmetique_raison(decroissante, 5, &r3);
+
+    /* assert : l'oracle */
+    CU_ASSERT_EQUAL(ret1, 0);
+    CU_ASSERT_EQUAL(r1, 5);
+
+    CU_ASSERT_EQUAL(ret2, 0);
+    CU_ASSERT_EQUAL(r2, 0);
+
+    CU_ASSERT_EQUAL(ret3, 0);
+    CU_ASSERT_EQUAL(r3, -3);
+}
+
+static void test_est_suite_arithmetique_raison_erreurs(void)
+{
+    /* arrange : pointeurs NULL et taille < 2 */
+    int un_seul[] = {42};
+    int valide[] = {1, 2, 3};
+    int raison = 0;
+
+    /* act : appeler la fonction avec des cas invalides */
+    int r_null_raison = est_suite_arithmetique_raison(valide, 3, NULL);
+    int r_null_val = est_suite_arithmetique_raison(NULL, 3, &raison);
+    int r_taille_un = est_suite_arithmetique_raison(un_seul, 1, &raison);
+
+    /* assert : l'oracle (code d'erreur attendu = 1) */
+    CU_ASSERT_EQUAL(r_null_raison, 1);
+    CU_ASSERT_EQUAL(r_null_val, 1);
+    CU_ASSERT_EQUAL(r_taille_un, 1);
+}
+
 
 int main(void)
 {
@@ -327,7 +390,7 @@ int main(void)
         return 1;
     CU_add_test(suite, "addition", test_add_int);
 
-
+    //exercice 1
     suite = CU_add_suite("trois_plus_grandes", NULL, NULL);
     if (suite == NULL)
         return 1;
@@ -335,6 +398,7 @@ int main(void)
     CU_add_test(suite, "cas limites", test_trois_plus_grandes_limites); // cas limites
     CU_add_test(suite, "cas erreurs", test_trois_plus_grandes_erreurs); // cas d'erreur
 
+    //exercice 2
     suite = CU_add_suite("n_plus_grande_valeur", NULL, NULL);
     if (suite == NULL)
         return 1;
@@ -342,24 +406,35 @@ int main(void)
     CU_add_test(suite, "cas limites", test_n_plus_grande_valeur_limites); // cas limites
     CU_add_test(suite, "cas erreurs", test_n_plus_grande_valeur_erreurs); // cas d'erreur
 
+    //exercice 3
     suite = CU_add_suite("est_premier", NULL, NULL);
     if (suite == NULL)
         return 1;
     CU_add_test(suite, "cas general", test_est_premier_general);  // cas general
     CU_add_test(suite, "cas limites", test_est_premier_limites);  // cas limites
 
+    //exercice 4
     suite = CU_add_suite("premier_le_plus_proche", NULL, NULL);
     if (suite == NULL)
         return 1;
     CU_add_test(suite, "cas general", test_premier_le_plus_proche_general); // cas general
     CU_add_test(suite, "cas limites", test_premier_le_plus_proche_limites); // cas limites
 
+    //exercice 5
     suite = CU_add_suite("est_suite_arithmetique", NULL, NULL);
     if (suite == NULL)
         return 1;
     CU_add_test(suite, "cas general", test_est_suite_arithmetique_general); // cas general
     CU_add_test(suite, "cas limites", test_est_suite_arithmetique_limites); // cas limites
     CU_add_test(suite, "cas erreurs", test_est_suite_arithmetique_erreurs); // cas d'erreur
+
+    //exercice 6
+    suite = CU_add_suite("est_suite_arithmetique_raison", NULL, NULL);
+    if (suite == NULL)
+        return 1;
+    CU_add_test(suite, "cas general", test_est_suite_arithmetique_raison_general); // cas general
+    CU_add_test(suite, "cas limites", test_est_suite_arithmetique_raison_limites); // cas limites
+    CU_add_test(suite, "cas erreurs", test_est_suite_arithmetique_raison_erreurs); // cas d'erreur
 
     CU_basic_set_mode(CU_BRM_VERBOSE);
     CU_basic_run_tests();

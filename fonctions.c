@@ -140,7 +140,8 @@ int premier_le_plus_proche(int n)
         d++;
     }
 
-    return 0;
+    return 0; 
+
 }
 
 // Exercice 5
@@ -168,6 +169,8 @@ int est_suite_arithmetique(int *valeurs, int taille)
     return 0;
 }
 
+// Exercice 6
+
 int est_suite_arithmetique_raison(int *valeurs, int taille, int *raison)
 {
     // Vérification du pointeur de sortie
@@ -180,7 +183,7 @@ int est_suite_arithmetique_raison(int *valeurs, int taille, int *raison)
         return 1;
     }
 
-    // La suite est valide : on écrit la raison
+    /* 3. La suite est valide : on écrit la raison */
     *raison = valeurs[1] - valeurs[0];
 
     return 0;
