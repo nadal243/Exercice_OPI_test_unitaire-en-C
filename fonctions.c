@@ -1,6 +1,7 @@
 #include "fonctions.h"
 #include <stdio.h>
 
+// Exercice 1
 int trois_plus_grandes(int *valeurs, int taille, int *plus_grandes)
 {
     int i;
@@ -55,7 +56,7 @@ int trois_plus_grandes(int *valeurs, int taille, int *plus_grandes)
     return 0;
 }
 
-
+// Exercice 2
 int n_plus_grande_valeur(int *valeurs, int taille,
                          int nombre, int *plus_grandes)
 {
@@ -93,9 +94,24 @@ int n_plus_grande_valeur(int *valeurs, int taille,
     return 0;
 }
 
+// Exercice 3
 int est_premier(int n)
 {
-    return 0;
+    int i;
+
+    // Les entiers strictement inférieurs à 2 ne sont pas premiers 
+    if (n < 2) {
+        return 0;
+    }
+
+    // 2. Test des diviseurs potentiels jusqu'à sqrt(n) 
+    for (i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            return 0;
+        }
+    }
+
+    return 1;
 }
 
 int premier_le_plus_proche(int n)
