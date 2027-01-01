@@ -196,6 +196,7 @@ static void test_est_premier_general(void)
     CU_ASSERT_EQUAL(rnp3, 0);
 }
 
+
 static void test_est_premier_limites(void)
 {
     /* arrange : valeurs limites (negatif, 0, 1, 2, 3, 4) */
@@ -216,6 +217,49 @@ static void test_est_premier_limites(void)
     CU_ASSERT_EQUAL(r_trois, 1);
     CU_ASSERT_EQUAL(r_quatre, 0);
 }
+
+//--------------------------
+// Exercice 4
+//--------------------------
+
+static void test_premier_le_plus_proche_general(void)
+{
+    /* arrange : preparer les entrees */
+
+    /* act : appeler la fonction */
+    int r_premier = premier_le_plus_proche(7);
+    int r_bas = premier_le_plus_proche(8);
+    int r_haut = premier_le_plus_proche(10);
+    int r_grand = premier_le_plus_proche(14);
+
+    /* assert : l'oracle */
+    CU_ASSERT_EQUAL(r_premier, 7);
+    CU_ASSERT_EQUAL(r_bas, 7);
+    CU_ASSERT_EQUAL(r_haut, 11);
+    CU_ASSERT_EQUAL(r_grand, 13);
+}
+
+static void test_premier_le_plus_proche_limites(void)
+{
+    /* arrange : n <= 2 et egalites de distance (convention : plus petit) */
+
+    /* act : appeler la fonction */
+    int r_neg = premier_le_plus_proche(-10);
+    int r_zero = premier_le_plus_proche(0);
+    int r_un = premier_le_plus_proche(1);
+    int r_deux = premier_le_plus_proche(2);
+    int r_egal_4 = premier_le_plus_proche(4);
+    int r_egal_6 = premier_le_plus_proche(6);
+
+    /* assert : l'oracle */
+    CU_ASSERT_EQUAL(r_neg, 2);
+    CU_ASSERT_EQUAL(r_zero, 2);
+    CU_ASSERT_EQUAL(r_un, 2);
+    CU_ASSERT_EQUAL(r_deux, 2);
+    CU_ASSERT_EQUAL(r_egal_4, 3);
+    CU_ASSERT_EQUAL(r_egal_6, 5);
+}
+
 
 int main(void)
 {
@@ -250,6 +294,12 @@ int main(void)
         return 1;
     CU_add_test(suite, "cas general", test_est_premier_general);  // cas general
     CU_add_test(suite, "cas limites", test_est_premier_limites);  // cas limites
+
+    suite = CU_add_suite("premier_le_plus_proche", NULL, NULL);
+    if (suite == NULL)
+        return 1;
+    CU_add_test(suite, "cas general", test_premier_le_plus_proche_general); // cas general
+    CU_add_test(suite, "cas limites", test_premier_le_plus_proche_limites); // cas limites
 
     CU_basic_set_mode(CU_BRM_VERBOSE);
     CU_basic_run_tests();
