@@ -170,6 +170,53 @@ static void test_n_plus_grande_valeur_erreurs(void)
     CU_ASSERT_EQUAL(ret_nombre_grand, 1);
 }
 
+//--------------------------
+// Exercice 3
+//--------------------------    
+static void test_est_premier_general(void)
+{
+    /* arrange : preparer les entrees */
+    int p1 = 7, p2 = 13, p3 = 29;
+    int np1 = 9, np2 = 15, np3 = 25;
+
+    /* act : appeler la fonction */
+    int rp1 = est_premier(p1);
+    int rp2 = est_premier(p2);
+    int rp3 = est_premier(p3);
+    int rnp1 = est_premier(np1);
+    int rnp2 = est_premier(np2);
+    int rnp3 = est_premier(np3);
+
+    /* assert : l'oracle */
+    CU_ASSERT_EQUAL(rp1, 1);
+    CU_ASSERT_EQUAL(rp2, 1);
+    CU_ASSERT_EQUAL(rp3, 1);
+    CU_ASSERT_EQUAL(rnp1, 0);
+    CU_ASSERT_EQUAL(rnp2, 0);
+    CU_ASSERT_EQUAL(rnp3, 0);
+}
+
+static void test_est_premier_limites(void)
+{
+    /* arrange : valeurs limites (negatif, 0, 1, 2, 3, 4) */
+
+    /* act : appeler la fonction */
+    int r_neg = est_premier(-5);
+    int r_zero = est_premier(0);
+    int r_un = est_premier(1);
+    int r_deux = est_premier(2);
+    int r_trois = est_premier(3);
+    int r_quatre = est_premier(4);
+
+    /* assert : l'oracle */
+    CU_ASSERT_EQUAL(r_neg, 0);
+    CU_ASSERT_EQUAL(r_zero, 0);
+    CU_ASSERT_EQUAL(r_un, 0);
+    CU_ASSERT_EQUAL(r_deux, 1);
+    CU_ASSERT_EQUAL(r_trois, 1);
+    CU_ASSERT_EQUAL(r_quatre, 0);
+}
+
 int main(void)
 {
     CU_pSuite suite;
@@ -197,6 +244,12 @@ int main(void)
     CU_add_test(suite, "cas general", test_n_plus_grande_valeur_general); // cas general
     CU_add_test(suite, "cas limites", test_n_plus_grande_valeur_limites); // cas limites
     CU_add_test(suite, "cas erreurs", test_n_plus_grande_valeur_erreurs); // cas d'erreur
+
+    suite = CU_add_suite("est_premier", NULL, NULL);
+    if (suite == NULL)
+        return 1;
+    CU_add_test(suite, "cas general", test_est_premier_general);  // cas general
+    CU_add_test(suite, "cas limites", test_est_premier_limites);  // cas limites
 
     CU_basic_set_mode(CU_BRM_VERBOSE);
     CU_basic_run_tests();
